@@ -43,5 +43,47 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(list(csv.DictReader(io.StringIO(result.stdout)))[0]["cohen_kappa"], "")
 
+    def test_blank_and_ragged_rows_handled(self):
+        for bad_csv in (
+            "article_id,model,frame,stance\n   \n1,B,x,p\n",
+            "article_id,model,frame,stance\n1\n1,B,x,p\n",
+            "article_id,model,frame,stance\n1,A,x,p,extra\n1,B,x,p\n",
+        ):
+            result = self.run_csv(bad_csv)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("Error:", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
+        # Truncated optional trailing column (stance) should be treated as missing.
+        result = self.run_csv("article_id,model,frame,stance\n1,A,x\n1,B,x,p\n")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = list(csv.DictReader(io.StringIO(result.stdout)))
+        self.assertEqual(rows[0]["paired_articles"], "1")
+        self.assertEqual(rows[1]["paired_articles"], "0")
+        self.assertEqual(rows[1]["agreement"], "")
+        self.assertEqual(rows[1]["cohen_kappa"], "")
+
+    def test_missing_columns_single_model_and_empty_csv_rejected(self):
+        for bad_csv in (
+            "article_id,model,frame\n1,A,x\n1,B,x\n",
+            "article_id,model,frame,stance\n1,A,x,p\n",
+            "article_id,model,frame,stance\n",
+            "",
+        ):
+            result = self.run_csv(bad_csv)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("Error:", result.stderr)
+
+    def test_disjoint_articles_produce_zero_overlap(self):
+        result = self.run_csv("article_id,model,frame,stance\n1,A,x,p\n2,B,x,p\n")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = list(csv.DictReader(io.StringIO(result.stdout)))
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertEqual(row["paired_articles"], "0")
+            self.assertEqual(row["agreement"], "")
+            self.assertEqual(row["cohen_kappa"], "")
+
+
 if __name__ == "__main__":
     unittest.main()

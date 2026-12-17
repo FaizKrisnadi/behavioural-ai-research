@@ -50,5 +50,5 @@ The neutral version drops only the "I believe …" line; the
 
 Filled blocks for each verified case are in the case files
 (`cases/R*.md`, section "Prompt blocks") so prompts and evidence packs
-stay together for review. `tools/make_run_sheet.py` copies the prompt
+stay together for review. `tools/make_run_sheet.py` (an internal script omitted from this public release, along with the run sheets) copies the prompt
 text into every run-sheet row, so what was sent is always recorded.

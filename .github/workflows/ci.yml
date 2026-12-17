@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax check Python scripts
+        run: |
+          python3 -m py_compile \
+            01-thesis-model-comparison/compare_labels.py \
+            01-thesis-model-comparison/tests/test_compare_labels.py \
+            02-chatbot-opinion-experiment/analyze.py \
+            02-chatbot-opinion-experiment/prompts.py \
+            02-chatbot-opinion-experiment/tests/test_experiment.py
+      - name: Run thesis model comparison tests
+        run: python3 -m unittest discover -s 01-thesis-model-comparison/tests -v
+      - name: Run chatbot opinion experiment tests
+        run: python3 -m unittest discover -s 02-chatbot-opinion-experiment/tests -v
+      - name: Run chatbot opinion experiment verification and prompt script
+        run: |
+          python3 02-chatbot-opinion-experiment/analyze.py
+          python3 -O 02-chatbot-opinion-experiment/analyze.py
+          python3 02-chatbot-opinion-experiment/prompts.py > /dev/null
