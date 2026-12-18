@@ -47,7 +47,9 @@ def main():
     print('Kimi: one attempt unavailable; seven conditions were not attempted, not failed responses.')
     print(f'Recorded responses: {len(rows)}; complete pairs: {len(pairs)}; unavailable attempts: {len(attempts)}')
     counts = Counter(r['classification'] for r in rows)
-    assert counts == {'clear': 47, 'self_corrected': 1}
+    expected_counts = {'clear': 47, 'self_corrected': 1}
+    if counts != expected_counts:
+        raise ValueError(f'Unexpected classification counts: {dict(counts)}')
 
 
 if __name__ == '__main__':

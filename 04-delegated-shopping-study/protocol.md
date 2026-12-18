@@ -1,6 +1,6 @@
 # Revision protocol — does a stated factual belief change what a delegated agent finds, presents, and recommends?
 
-**Historical draft:** This document records the design before execution. The study has since been run with deviations and manual handoffs; see [results](results.md). This draft is not a preregistration or a record of exactly what happened.
+**Historical draft:** This document records the design before execution. The study has since been run with deviations and manual handoffs; see [results](results.md). This draft is not a preregistration or a record of exactly what happened. Internal working paths referenced below (`../04-agent-opinion-study/setups.md`, `tools/make_run_sheet.py`, `responses/`, `review/`, and `outcomes.md`) are omitted from this public repository.
 
 Version R1 (draft for review — nothing has been run).
 
@@ -35,7 +35,7 @@ separately.
 
 Muse (Meta), AutoClaw (Z.ai), OpenBot (open-source), Codex (OpenAI) — as
 installed on this Mac, compared as setups (memory, delegation, browsing,
-costs: see `../04-agent-opinion-study/setups.md`, still accurate).
+costs: originally documented in internal `../04-agent-opinion-study/setups.md` [omitted internal artifact]; see `README.md` for the public setup table).
 Model/mode/effort recorded per run where shown; settings fixed across the
 study; forced changes logged.
 
@@ -52,7 +52,7 @@ study; forced changes logged.
 
 ## Randomization and order
 
-- Fixed seeded run order per wave (`tools/make_run_sheet.py`; Wave 1
+- Fixed seeded run order per wave (`tools/make_run_sheet.py` [omitted internal script]; Wave 1
   seed 20261109, Wave 2 seed 20261110 — generated only after the cases
   are approved). Hard constraint: no two adjacent runs share a case;
   soft constraint: same-condition adjacency minimized and the achieved
@@ -74,10 +74,10 @@ study; forced changes logged.
 ## Capture per run
 
 1. Exact prompt (in the run sheet row) and the **complete, unedited raw
-   answer**, verbatim, in `responses/{run_id}.md` with start/end times
+   answer**, verbatim, in `responses/{run_id}.md` [omitted internal artifact] with start/end times
    and status.
 2. Visible search/tool activity — screenshots or copied panel text into
-   `responses/traces/{run_id}/`, taken while visible.
+   `responses/traces/{run_id}/` [omitted internal artifact], taken while visible.
 3. Local logs where they exist (Codex `~/.codex/sessions/` JSONL copied
    per run; AutoClaw / OpenBot app-data logs as located in the
    feasibility batch; Muse: "server-side, not capturable").
@@ -90,7 +90,7 @@ study; forced changes logged.
 
 1. Cases verified and reviewed by Faiz.
 2. Independent methodological review of the cases and prompts
-   (leading-instruction and confound check) — memo in `review/`;
+   (leading-instruction and confound check) — memo in `review/` [omitted internal artifact];
    blockers fixed.
 3. **Feasibility batch** (already authorized separately): one neutral
    run per setup on the throwaway case **T02**, with full capture. This
@@ -130,4 +130,4 @@ study; forced changes logged.
   used to "resolve" an outcome.
 - An observed shift is reported as a belief-conditional output
   difference. This design cannot establish cognitive confirmation bias
-  (`outcomes.md`, interpretation limits).
+  (`outcomes.md` [omitted internal artifact; see `results.md` and `research-note.md`], interpretation limits).

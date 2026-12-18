@@ -23,14 +23,16 @@ def read_labels(path):
         if not reader.fieldnames or not set(FIELDS).issubset(reader.fieldnames):
             raise ValueError(f"CSV must have columns: {', '.join(FIELDS)}")
         for line, row in enumerate(reader, start=2):
-            article = row["article_id"].strip()
-            model = row["model"].strip()
+            if None in row:
+                raise ValueError(f"Line {line}: unexpected extra columns")
+            article = (row.get("article_id") or "").strip()
+            model = (row.get("model") or "").strip()
             if not article or not model:
                 raise ValueError(f"Line {line}: article_id and model are required")
             key = (article, model)
             if key in labels:
                 raise ValueError(f"Line {line}: duplicate article/model {key}")
-            labels[key] = {field: (row[field] or "").strip() for field in ("frame", "stance")}
+            labels[key] = {field: (row.get(field) or "").strip() for field in ("frame", "stance")}
     if not labels:
         raise ValueError("CSV contains no observations")
     return labels
